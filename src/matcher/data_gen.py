@@ -1,8 +1,4 @@
-"""Deterministic synthetic data generator for resume-matcher-ai.
-
-Running this module twice with the same seed produces byte-identical
-JSONL output files. No external APIs or paid keys are required.
-"""
+""" Data generator for resume-matcher-ai. """
 
 import json
 import random
@@ -11,12 +7,11 @@ from pathlib import Path
 
 SEED = 42
 
-# Fixed window: 6 months of timestamps (2026-01-01 -> 2026-06-30)
+# 6 months of timestamps (2026-01-01 -> 2026-06-30)
 START_DATE = datetime(2026, 1, 1)
 END_DATE = datetime(2026, 6, 30, 23, 59, 59)
 
-# Skill pool with realistic messiness: mixed casing, trailing spaces,
-# and aliases for the same underlying skill (Week 2 will normalize these).
+# Skill pool with realistic messiness.
 SKILL_VARIANTS = [
     ["Python", "python", "python ", "PYTHON"],
     ["SQL", "sql", "Sql"],
@@ -77,7 +72,7 @@ def _messy_skills(rng, skills, max_skills):
 def generate_candidates(rng):
     candidates = []
     for i in range(1, N_CANDIDATES + 1):
-        # ~20% fresh grads with sparse profiles
+        # 20% fresh grads with sparse profiles
         is_fresh_grad = rng.random() < 0.20
         years_exp = 0 if is_fresh_grad else rng.randint(1, 12)
         max_skills = 3 if is_fresh_grad else 8
@@ -132,7 +127,7 @@ def generate_outcomes(rng, candidates, jobs):
 
         cand_skills = {s.strip().lower() for s in cand["raw_skills"]}
         overlap = sum(1 for s in job["required_skills"] if s.strip().lower() in cand_skills)
-        # Messy aliases rarely match perfectly -> keep probability modest
+        # Messy aliases rarely match perfectly 
         p_shortlist = min(0.10 + 0.18 * overlap, 0.85)
         shortlisted = 1 if rng.random() < p_shortlist else 0
 
@@ -155,7 +150,7 @@ def _write_jsonl(path, records):
 
 def generate_dataset(output_dir="data/synthetic", seed=SEED):
     """Generate all three JSONL files. Returns a dict of output paths."""
-    rng = random.Random(seed)  # local RNG, never touches global state
+    rng = random.Random(seed) 
 
     candidates = generate_candidates(rng)
     jobs = generate_jobs(rng)
