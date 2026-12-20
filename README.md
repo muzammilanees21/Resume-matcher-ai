@@ -7,7 +7,7 @@ Zero paid API keys required.
 
 ```bash
 # 1. Clone the repo
-git clone https://github.com/&lt;your-username&gt;/resume-matcher-ai.git
+git clone https://github.com/muzammilanees21/Resume-matcher-ai.git
 cd resume-matcher-ai
 
 # 2. Create a virtual environment and install pinned dependencies
