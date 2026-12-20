@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Generated synthetic data
+data/synthetic/
+
+# Test and coverage output
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+
+# Distribution and build output
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Type checker, linter, and debugger
+.mypy_cache/
+.ruff_cache/
+.pyre/
+.dmypy.json
+.pytype/
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
